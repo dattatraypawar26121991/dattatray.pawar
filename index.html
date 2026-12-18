@@ -61,7 +61,8 @@ nav{transition:box-shadow .3s}nav.sc{box-shadow:0 8px 24px rgba(0,0,0,.08)}
 .pbox li.on{background:var(--alt)}.pbox li.on b{color:var(--acc)}
 .pbox li b{font-weight:500}
 .pbox footer{display:flex;gap:14px;padding:10px 16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mute);background:var(--alt)}
-@media(max-width:720px){.kbtn kbd{display:none}}
+.kbtn .km{display:none}
+@media(max-width:720px){.kbtn kbd,.kbtn .kd{display:none}.kbtn .km{display:inline}.kbtn{min-height:44px;color:var(--ink);font-size:14px}}
 /* marquee */
 .mq{border-block:1px solid var(--line);background:var(--bg);overflow:hidden;padding-block:18px}
 .mq .trk{display:flex;gap:44px;width:max-content;animation:slide 36s linear infinite}
@@ -99,7 +100,7 @@ nav .scroll a.hire{background:var(--ink);color:var(--bg);margin-left:6px}
 <div id="pal" role="dialog" aria-modal="true" aria-label="Command menu"><div class="pbox"><input id="pin" type="text" placeholder="Search sections or actions…" autocomplete="off" aria-label="Search"><ul id="pl" role="listbox"></ul><footer><span>↑↓ to move</span><span>Enter to open</span><span>Esc to close</span></footer></div></div>
 <nav><div class="wrap">
   <a class="logo" href="#top"><i>DP</i><span>Dattatray Pawar</span></a>
-  <div class="scroll"><a class="opt" href="#journey">Journey</a><a class="opt" href="#expertise">Expertise</a><a href="#work">Case studies</a><a class="opt" href="#craft">UI craft</a><button class="kbtn" id="kb" type="button" aria-label="Open command menu">Search <kbd>Ctrl K</kbd></button><a class="hire" href="#contact">Contact</a></div>
+  <div class="scroll"><a class="opt" href="#journey">Journey</a><a class="opt" href="#expertise">Expertise</a><a href="#work">Case studies</a><a class="opt" href="#craft">UI craft</a><button class="kbtn" id="kb" type="button" aria-label="Open menu and search"><span class="kd">Search</span><span class="km">☰ Menu</span><kbd>Ctrl K</kbd></button><a class="hire" href="#contact">Contact</a></div>
 </div></nav>
 
 <style>
@@ -266,7 +267,10 @@ nav .scroll a.hire{background:var(--ink);color:var(--bg);margin-left:6px}
 .cs article{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
 .cs article:hover{transform:translateY(-4px);box-shadow:0 24px 48px rgba(0,0,0,.1)}
 .cs .shot{overflow:hidden;background:radial-gradient(120% 90% at 30% 20%,rgba(255,79,0,.14),transparent 60%),radial-gradient(90% 80% at 90% 100%,rgba(29,78,216,.10),transparent 60%),var(--alt)}
-.frame{width:100%;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.04),0 18px 40px rgba(0,0,0,.14);transition:transform .5s cubic-bezier(.2,.7,.2,1);position:relative;height:400px}
+.frame{width:100%;border-radius:12px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin;background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.04),0 18px 40px rgba(0,0,0,.14);transition:transform .5s cubic-bezier(.2,.7,.2,1);position:relative;height:400px}
+.sz{position:relative}
+.swipe{display:none;font-size:13px;color:var(--mute);margin-top:10px;text-align:center}
+@media(max-width:600px){.swipe{display:block}.cs article:hover .frame{transform:none}.cs .shot{padding:16px 16px 4px;flex-direction:column;align-items:stretch}}
 .cs article:hover .frame{transform:translateY(-4px) scale(1.02)}
 .vp{position:absolute;top:0;left:0;width:640px;height:400px;transform-origin:0 0;color:#0b0b0c;font:12px/1.4 Geist,system-ui,sans-serif;color-scheme:light;background:#fff;text-align:left}
 .vp *{letter-spacing:0}
@@ -455,7 +459,7 @@ nav .scroll a.hire{background:var(--ink);color:var(--bg);margin-left:6px}
 .sk>div:first-child h3{color:#ff8a52}
 .sk>div:first-child li{background:#1f2124;border-color:#2c2f34;color:#fff}
 @media(max-width:900px){.sk{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.sk{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.sk{grid-template-columns:minmax(0,1fr)}.sk>div:first-child,.sk>div:last-child{grid-column:auto}}
 </style>
 <section id="skills" class="band sk-band"><div class="wrap">
   <div class="head"><h2>Stack</h2></div>
@@ -486,6 +490,7 @@ nav .scroll a.hire{background:var(--ink);color:var(--bg);margin-left:6px}
   <div class="rows">
     <div class="row"><div><span>Email</span><a href="mailto:datta1072@gmail.com">datta1072@gmail.com</a></div><button class="btn" id="ce" type="button">Copy</button></div>
     <div class="row"><div><span>Phone</span><a href="tel:+919022094889">+91 90220 94889</a></div><button class="btn" id="cp" type="button">Copy</button></div>
+    <div class="row"><div><span>GitHub</span><a href="https://github.com/dattatraypawar26121991">github.com/dattatraypawar26121991</a></div><a class="btn" href="https://github.com/dattatraypawar26121991">Visit</a></div>
     <div id="msg" aria-live="polite"></div>
   </div>
 </div></section>
@@ -572,8 +577,8 @@ const stages=[
 ];
 document.getElementById('tl').innerHTML=stages.map(([s,t,p,a])=>'<li><span class="st">'+s+'</span><h3>'+t+'</h3><p>'+p+'</p>'+tag(a)+'</li>').join('');
 document.getElementById('ex').innerHTML=expertise.map(([h,p,s])=>'<div><svg viewBox="0 0 40 40" aria-hidden="true">'+s+'</svg><h3>'+h+'</h3><p>'+p+'</p></div>').join('');
-document.getElementById('cs').innerHTML=cases.map(([d,r,t,c,a,st,s])=>'<article><div class="shot"><div class="frame" aria-label="Illustrated '+t+' screen" role="img"><div class="vp">'+shots[s]+'</div></div></div><div class="txt"><div class="meta"><b>'+d+'</b><span>'+r+'</span></div><h3>'+t+'</h3><dl><div><dt>Challenge</dt><dd>'+c+'</dd></div><div><dt>What I built</dt><dd>'+a+'</dd></div></dl>'+(st.length?tag(st):'')+'</div></article>').join('');
-const fit=()=>document.querySelectorAll('.frame').forEach(f=>{const s=f.clientWidth/640;f.firstChild.style.transform='scale('+s+')';f.style.height=(400*s)+'px'});
+document.getElementById('cs').innerHTML=cases.map(([d,r,t,c,a,st,s])=>'<article><div class="shot"><div class="frame" aria-label="Illustrated '+t+' screen" role="img"><div class="sz"><div class="vp">'+shots[s]+'</div></div></div><p class="swipe">Swipe the screen to see more →</p></div><div class="txt"><div class="meta"><b>'+d+'</b><span>'+r+'</span></div><h3>'+t+'</h3><dl><div><dt>Challenge</dt><dd>'+c+'</dd></div><div><dt>What I built</dt><dd>'+a+'</dd></div></dl>'+(st.length?tag(st):'')+'</div></article>').join('');
+const fit=()=>document.querySelectorAll('.frame').forEach(f=>{const s=Math.max(f.clientWidth/640,.68),z=f.firstChild;z.firstChild.style.transform='scale('+s+')';z.style.width=(640*s)+'px';z.style.height=(400*s)+'px';f.style.height=(400*s)+'px'});
 const fro=new ResizeObserver(fit);document.querySelectorAll('.frame').forEach(f=>fro.observe(f));fit();
 document.getElementById('ap').innerHTML=approach.map(([h,p])=>'<li><i></i><div><h3>'+h+'</h3><p>'+p+'</p></div></li>').join('');
 document.getElementById('sk').innerHTML=skills.map(([h,a])=>'<div><h3>'+h+'</h3>'+tag(a)+'</div>').join('');
@@ -649,7 +654,7 @@ document.getElementById('cs').addEventListener('click',e=>{
 });
 /* command palette */
 const pal=document.getElementById('pal'),pin=document.getElementById('pin'),pl=document.getElementById('pl');
-const cmds=[['Go to Journey','Section',()=>go('#journey')],['Go to Expertise','Section',()=>go('#expertise')],['Go to Case studies','Section',()=>go('#work')],['Go to UI craft','Section',()=>go('#craft')],['Go to How I work','Section',()=>go('#approach')],['Go to Contact','Section',()=>go('#contact')],['Copy email address','Action',()=>{navigator.clipboard.writeText('datta1072@gmail.com').then(()=>toast('Email copied'),()=>toast('datta1072@gmail.com'))}],['Copy phone number','Action',()=>{navigator.clipboard.writeText('+919022094889').then(()=>toast('Phone number copied'),()=>toast('+91 90220 94889'))}],['Back to top','Action',()=>go('#top')]];
+const cmds=[['Go to Journey','Section',()=>go('#journey')],['Go to Expertise','Section',()=>go('#expertise')],['Go to Case studies','Section',()=>go('#work')],['Go to UI craft','Section',()=>go('#craft')],['Go to How I work','Section',()=>go('#approach')],['Go to Contact','Section',()=>go('#contact')],['Copy email address','Action',()=>{navigator.clipboard.writeText('datta1072@gmail.com').then(()=>toast('Email copied'),()=>toast('datta1072@gmail.com'))}],['Copy phone number','Action',()=>{navigator.clipboard.writeText('+919022094889').then(()=>toast('Phone number copied'),()=>toast('+91 90220 94889'))}],['Open GitHub profile','Link',()=>{location.href='https://github.com/dattatraypawar26121991'}],['Back to top','Action',()=>go('#top')]];
 const go=h=>document.querySelector(h).scrollIntoView({behavior:still?'auto':'smooth'});
 let pi=0,vis=cmds;
 const draw=()=>{const q=pin.value.toLowerCase();vis=cmds.filter(c=>c[0].toLowerCase().includes(q));pi=Math.min(pi,Math.max(0,vis.length-1));pl.innerHTML=vis.length?vis.map((c,i)=>'<li role="option" data-i="'+i+'" class="'+(i===pi?'on':'')+'" aria-selected="'+(i===pi)+'"><b>'+c[0]+'</b><small>'+c[1]+'</small></li>').join(''):'<li><small>No results</small></li>'};
